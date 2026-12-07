@@ -878,6 +878,19 @@
   ],
   "articles": [
     {
+      "id": "cronicas-de-una-aventurera-del-paladar",
+      "title": "Crónicas de una aventurera del paladar",
+      "publication": "Zenda",
+      "date": "2026-12-07",
+      "url": "https://www.zendalibros.com/cronicas-de-una-aventurera-del-paladar/",
+      "source": "https://www.zendalibros.com/author/fernandoariza/",
+      "dateSource": "https://www.zendalibros.com/cronicas-de-una-aventurera-del-paladar/",
+      "dateEvidence": "07 Dic 2026",
+      "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
+      "retrievedAt": "2026-12-07",
+      "featured": false
+    },
+    {
       "id": "filos-noche-memoria-generacion_484751",
       "title": "'Los filos de la noche': la memoria de una generación",
       "publication": "El Debate",
