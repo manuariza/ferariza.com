@@ -404,6 +404,21 @@
     "https://www.zendalibros.com/cronicas-de-una-aventurera-del-paladar/": {
       "status": "submitted",
       "bufferPostId": "6b170d459a556b6460bf8482"
+    },
+    "https://www.elcespedesverde.com/autoria-digital-la-ia-y-los-novelistas": {
+      "status": "baseline"
+    },
+    "https://www.elcespedesverde.com/derecho-a-ser-feliz": {
+      "status": "baseline"
+    },
+    "https://www.elcespedesverde.com/george-orwell-en-el-siglo-xxi": {
+      "status": "baseline"
+    },
+    "https://www.elcespedesverde.com/ia-manual-de-instrucciones": {
+      "status": "baseline"
+    },
+    "https://www.elcespedesverde.com/tiempo-para-leer": {
+      "status": "baseline"
     }
   }
 }

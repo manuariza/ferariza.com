@@ -18,11 +18,11 @@ Commit source and generated root changes to `master`. The Pages workflow explici
 
 ## Daily updates
 
-`.github/workflows/daily-articles.yml` checks El Debate and Zenda at 06:23 UTC daily, and supports manual runs. Validated new articles are committed to the inventory and generated website, then deployed. Existing editorial selections and other publications remain intact. Failures stop deployment. Set repository variable `ARTICLE_UPDATES_ENABLED=false` to pause refresh and deployment.
+`.github/workflows/daily-articles.yml` checks El Debate, Zenda and [El Césped es Verde](https://www.elcespedesverde.com/autores/fernandoariza) at 06:23 UTC daily, and supports manual runs. Validated new articles are committed to the inventory and generated website, then deployed. Existing editorial selections and other publications remain intact. Failures stop deployment. Set repository variable `ARTICLE_UPDATES_ENABLED=false` to pause refresh and deployment.
 
 The same concurrency group serializes deployments. A monthly successful-run record maintains repository activity even when no articles appear. Check the Actions page for failures and keep GitHub notification settings enabled; a disabled schedule cannot report its own inactivity.
 
-## Deferred
+## Automatic X publishing
 
 Automatic X publishing through Buffer is implemented with an independent `TWITTER_UPDATES_ENABLED` switch and a `BUFFER_API_KEY` Actions secret. Publishing is active; set the switch to `false` to pause X independently.
 

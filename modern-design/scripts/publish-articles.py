@@ -12,7 +12,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / 'data/twitter-ledger.json'
-HOSTS = {'El Debate': 'www.eldebate.com', 'Zenda': 'www.zendalibros.com'}
+HOSTS = {'El Debate': 'www.eldebate.com', 'Zenda': 'www.zendalibros.com',
+         'El Césped es Verde': 'www.elcespedesverde.com'}
 
 def articles():
     return {a['url']: a for a in json.loads((ROOT / 'data/inventory.json').read_text())['articles']

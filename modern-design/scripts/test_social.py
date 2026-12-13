@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -22,6 +23,22 @@ class SocialTests(unittest.TestCase):
         if mutation is not None:
             responses.append(mutation)
         return patch.object(social, 'api', side_effect=responses)
+
+    def test_cesped_backlog_excluded_and_new_article_submitted_once(self):
+        state = json.loads(social.LEDGER.read_text())
+        archive = {url: a for url, a in social.articles().items() if a['publication'] == 'El Césped es Verde'}
+        baseline = {url: a for url, a in archive.items() if state['articles'].get(url, {}).get('status') == 'baseline'}
+        self.assertEqual(len(baseline), 5)
+        url = 'https://www.elcespedesverde.com/example-test'
+        article = {'publication': 'El Césped es Verde', 'url': url, 'date': '2026-12-14'}
+        with self.setup_api(mutation={'createPost': {'post': {'id': 'post'}}}) as api, \
+                patch.object(social, 'existing_posts', return_value=[]), patch.object(social, 'save'):
+            social.publish(state, baseline, 'channel')
+            api.assert_not_called()
+            for _ in range(2):
+                social.publish(state, {**baseline, url: article}, 'channel')
+            self.assertEqual(api.call_count, 3)
+            self.assertIn(json.dumps('Nuevo artículo en El Césped es Verde:\n' + url), api.call_args.args[0])
 
     def test_reconciles_existing_post_without_mutation(self):
         state = {'articles': {URL: {'status': 'attempting'}}}
