@@ -13,9 +13,11 @@ import time
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+CESPED = 'El Césped es Verde'
 SOURCES = {
     'El Debate': 'https://www.eldebate.com/autor/fernando-ariza/',
     'Zenda': 'https://www.zendalibros.com/author/fernandoariza/',
+    CESPED: 'https://www.elcespedesverde.com/autores/fernandoariza',
 }
 MONTHS = dict(zip('ene feb mar abr may jun jul ago sep oct nov dic'.split(), range(1, 13)))
 
@@ -61,6 +63,9 @@ def canonical_url(url):
     parts = urlsplit(url)
     if parts.scheme not in ('https', 'http') or parts.username or parts.password:
         raise ValueError('Invalid article URL')
+    # This publisher links to www without a trailing slash but declares the bare domain.
+    if parts.netloc.lower() in ('elcespedesverde.com', 'www.elcespedesverde.com'):
+        return urlunsplit(('https', 'www.elcespedesverde.com', parts.path.rstrip('/'), '', ''))
     return urlunsplit(('https', parts.netloc.lower(), parts.path.rstrip('/') + ('/' if not parts.path.endswith('.html') else ''), '', ''))
 
 
@@ -80,6 +85,24 @@ def fetch(url):
 def archive_links(html, publication):
     root = Document(html).root
     base = SOURCES[publication]
+    if publication == CESPED:
+        # The author page lists all cards together. Ignore navigation and cover links.
+        links = {}
+        for card in root.all('article'):
+            if not any(a.text() == 'Fernando Ariza' and
+                       canonical_url(urljoin(base, a.attrs.get('href', ''))) == base
+                       for a in card.all('a') if a.attrs.get('href')):
+                continue
+            titles = [a for heading in card.all('h2') for a in heading.all('a')]
+            if len(titles) != 1 or not titles[0].text() or not titles[0].attrs.get('href'):
+                raise ValueError(f'{publication}: invalid article heading')
+            url = canonical_url(urljoin(base, titles[0].attrs['href']))
+            if urlsplit(url).netloc != urlsplit(base).netloc or url == base or not urlsplit(url).path:
+                raise ValueError(f'{publication}: invalid article link')
+            links[url] = titles[0].text()
+        if not links:
+            raise ValueError(f'{publication}: no signed article headings found')
+        return links, set()
     cls = 'c-article__title' if publication == 'El Debate' else 'gdlr-blog-title'
     links = {}
     for heading in root.all():
@@ -110,7 +133,17 @@ def parse_article(html, url, publication):
     title = next((n.text() for n in root.all('h1') if n.text()), '')
     if not title or len(title) > 500:
         raise ValueError(f'Missing or invalid title: {url}')
-    if publication == 'Zenda':
+    if publication == CESPED:
+        if canonical != canonical_url(url):
+            raise ValueError(f'Canonical does not match article: {url}')
+        visible = next((n.text() for section in root.all('section') if section.has_class('article-content')
+                        for n in section.all() if n.has_class('date')), '')
+        match = re.search(r'(\d{1,2}) de (\w+) de (\d{4})$', visible)
+        if not match or match[2].lower()[:3] not in MONTHS:
+            raise ValueError(f'Missing visible publication date: {url}')
+        label = match[0]
+        published = date(int(match[3]), MONTHS[match[2].lower()[:3]], int(match[1]))
+    elif publication == 'Zenda':
         label = next((n.text() for n in root.all() if n.has_class('blog-date')), '')
         match = re.search(r'(\d{1,2})\s+(\w+)\s+(\d{4})', label)
         if not match or match[2].lower()[:3] not in MONTHS:

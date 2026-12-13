@@ -891,6 +891,19 @@
       "featured": false
     },
     {
+      "id": "autoria-digital-la-ia-y-los-novelistas",
+      "title": "Autoría digital: La IA y los novelistas",
+      "publication": "El Césped es Verde",
+      "date": "2026-12-07",
+      "url": "https://www.elcespedesverde.com/autoria-digital-la-ia-y-los-novelistas",
+      "source": "https://www.elcespedesverde.com/autores/fernandoariza",
+      "dateSource": "https://www.elcespedesverde.com/autoria-digital-la-ia-y-los-novelistas",
+      "dateEvidence": "7 de diciembre de 2026",
+      "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
+      "retrievedAt": "2026-12-13",
+      "featured": false
+    },
+    {
       "id": "filos-noche-memoria-generacion_484751",
       "title": "'Los filos de la noche': la memoria de una generación",
       "publication": "El Debate",
@@ -927,6 +940,19 @@
       "dateEvidence": "2026-10-03T04:40:00+02:00",
       "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
       "retrievedAt": "2026-10-03",
+      "featured": false
+    },
+    {
+      "id": "derecho-a-ser-feliz",
+      "title": "Derecho a ser feliz",
+      "publication": "El Césped es Verde",
+      "date": "2026-09-28",
+      "url": "https://www.elcespedesverde.com/derecho-a-ser-feliz",
+      "source": "https://www.elcespedesverde.com/autores/fernandoariza",
+      "dateSource": "https://www.elcespedesverde.com/derecho-a-ser-feliz",
+      "dateEvidence": "28 de septiembre de 2026",
+      "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
+      "retrievedAt": "2026-12-13",
       "featured": false
     },
     {
@@ -975,6 +1001,19 @@
       "featured": false
     },
     {
+      "id": "tiempo-para-leer",
+      "title": "Tiempo para leer",
+      "publication": "El Césped es Verde",
+      "date": "2026-06-29",
+      "url": "https://www.elcespedesverde.com/tiempo-para-leer",
+      "source": "https://www.elcespedesverde.com/autores/fernandoariza",
+      "dateSource": "https://www.elcespedesverde.com/tiempo-para-leer",
+      "dateEvidence": "29 de junio de 2026",
+      "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
+      "retrievedAt": "2026-12-13",
+      "featured": false
+    },
+    {
       "id": "mortal-y-rosa-el-dolor-que-umbral-convirtio-en-literatura",
       "title": "'Mortal y rosa': el dolor que Umbral convirtió en literatura",
       "publication": "El Debate",
@@ -996,6 +1035,19 @@
       "sourceDescription": "Fernando Ariza escribe en Zenda acerca de 'Mantis', un libro de Francisco Bescós publicado por Reservoir Books.",
       "sourceImage": "https://cdn.zendalibros.com/wp-content/uploads/2026/06/francisco-bescos-mantis.jpg",
       "dateEvidence": "04 Jun 2026",
+      "featured": false
+    },
+    {
+      "id": "ia-manual-de-instrucciones",
+      "title": "IA: manual de instrucciones",
+      "publication": "El Césped es Verde",
+      "date": "2026-06-01",
+      "url": "https://www.elcespedesverde.com/ia-manual-de-instrucciones",
+      "source": "https://www.elcespedesverde.com/autores/fernandoariza",
+      "dateSource": "https://www.elcespedesverde.com/ia-manual-de-instrucciones",
+      "dateEvidence": "1 de junio de 2026",
+      "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
+      "retrievedAt": "2026-12-13",
       "featured": false
     },
     {
@@ -1046,6 +1098,19 @@
       "dateEvidence": "09 Abr 2026",
       "featured": true,
       "selectionReason": "La tradición picaresca como punto de partida para leer la narrativa contemporánea."
+    },
+    {
+      "id": "george-orwell-en-el-siglo-xxi",
+      "title": "George Orwell en el siglo XXI",
+      "publication": "El Césped es Verde",
+      "date": "2026-04-06",
+      "url": "https://www.elcespedesverde.com/george-orwell-en-el-siglo-xxi",
+      "source": "https://www.elcespedesverde.com/autores/fernandoariza",
+      "dateSource": "https://www.elcespedesverde.com/george-orwell-en-el-siglo-xxi",
+      "dateEvidence": "6 de abril de 2026",
+      "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
+      "retrievedAt": "2026-12-13",
+      "featured": false
     },
     {
       "id": "viejas-historias-de-castilla-la-vieja-delibes-y-la-memoria-de-una-tierra-que-resiste",

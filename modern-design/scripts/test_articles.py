@@ -31,10 +31,49 @@ class ArticleRefreshTests(unittest.TestCase):
         links, pages = u.archive_links(html, 'Zenda')
         self.assertEqual(list(links), ['https://www.zendalibros.com/example/'])
         self.assertIn('https://www.zendalibros.com/author/fernandoariza/page/2/', pages)
+
+    def cesped_card(self, href='/lectura', author='fernandoariza'):
+        return f"""<article><a href="/cover"><img></a><h2><a href="{href}">Lectura</a></h2>
+                   <footer><a href="/autores/{author}">Fernando Ariza</a></footer></article>"""
+
+    def test_cesped_signed_cards_only_and_url_aliases(self):
+        html = (self.cesped_card() + self.cesped_card('https://elcespedesverde.com/lectura/?ref=home')
+                + self.cesped_card('/other', 'namesake') + '<h2><a href="/nav">Nav</a></h2>')
+        links, pages = u.archive_links(html, u.CESPED)
+        self.assertEqual(links, {'https://www.elcespedesverde.com/lectura': 'Lectura'})
+        self.assertEqual(pages, set())
+        for href in ('https://example.org/article', ''):
+            with self.assertRaises(ValueError):
+                u.archive_links(self.cesped_card(href), u.CESPED)
+
+    def test_cesped_changed_heading_fails_even_with_old_cards(self):
+        changed = self.cesped_card('/new').replace('h2', 'h3')
+        with self.assertRaisesRegex(ValueError, 'invalid article heading'):
+            u.archive_links(changed + self.cesped_card(), u.CESPED)
+
+    def test_cesped_visible_date_and_canonical(self):
+        url = 'https://www.elcespedesverde.com/lectura'
+        html = """<meta name="author" content="Fernando Ariza">
+                  <link rel="canonical" href="https://elcespedesverde.com/lectura/">
+                  <h1>Lectura</h1><section class="article-content">
+                  <div class="date"><span>calendar_today</span> 6 de abril de 2026</div></section>"""
+        article = u.parse_article(html, url, u.CESPED)
+        self.assertEqual(article['date'], '2026-04-06')
+        self.assertEqual(article['url'], url)
+        self.assertEqual(article['source'], u.SOURCES[u.CESPED])
+        for before, after in [('Fernando Ariza', 'Other'), ('abril', 'invalid'),
+                              ('/lectura/', '/other/'), ('elcespedesverde.com', 'example.org')]:
+            with self.subTest(after=after), self.assertRaises(ValueError):
+                u.parse_article(html.replace(before, after), url, u.CESPED)
+
     def test_repeat_run_preserves_curated_record(self):
         archives = {}
         existing = []
         for pub, base in u.SOURCES.items():
+            if pub == u.CESPED:
+                archives[base] = self.cesped_card()
+                existing.append({'url': 'https://www.elcespedesverde.com/lectura', 'publication': pub})
+                continue
             url = base.replace('/autor/fernando-ariza/', '/existing.html').replace('/author/fernandoariza/', '/existing/')
             cls = 'c-article__title' if pub == 'El Debate' else 'gdlr-blog-title'
             archives[base] = f'<h2 class="{cls}"><a href="{url}">Existing</a></h2>'
