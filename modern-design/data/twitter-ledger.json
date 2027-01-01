@@ -421,7 +421,8 @@
       "status": "baseline"
     },
     "https://www.zendalibros.com/francisco-de-vitoria-un-intelectual-en-la-espana-imperial/": {
-      "status": "attempting"
+      "status": "submitted",
+      "bufferPostId": "6b37c062bb0f54f22d7b2f2d"
     }
   }
 }
