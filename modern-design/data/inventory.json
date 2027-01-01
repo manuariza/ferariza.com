@@ -878,6 +878,19 @@
   ],
   "articles": [
     {
+      "id": "francisco-de-vitoria-un-intelectual-en-la-espana-imperial",
+      "title": "Francisco de Vitoria: un intelectual en la España Imperial",
+      "publication": "Zenda",
+      "date": "2027-01-01",
+      "url": "https://www.zendalibros.com/francisco-de-vitoria-un-intelectual-en-la-espana-imperial/",
+      "source": "https://www.zendalibros.com/author/fernandoariza/",
+      "dateSource": "https://www.zendalibros.com/francisco-de-vitoria-un-intelectual-en-la-espana-imperial/",
+      "dateEvidence": "01 Ene 2027",
+      "authorshipEvidence": "Publisher author metadata: Fernando Ariza",
+      "retrievedAt": "2027-01-01",
+      "featured": false
+    },
+    {
       "id": "cronicas-de-una-aventurera-del-paladar",
       "title": "Crónicas de una aventurera del paladar",
       "publication": "Zenda",
