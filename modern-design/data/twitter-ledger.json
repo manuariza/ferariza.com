@@ -419,6 +419,9 @@
     },
     "https://www.elcespedesverde.com/tiempo-para-leer": {
       "status": "baseline"
+    },
+    "https://www.zendalibros.com/francisco-de-vitoria-un-intelectual-en-la-espana-imperial/": {
+      "status": "attempting"
     }
   }
 }
